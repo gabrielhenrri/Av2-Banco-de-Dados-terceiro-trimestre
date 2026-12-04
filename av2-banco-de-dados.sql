@@ -379,7 +379,7 @@ SELECT * FROM recomendacao_vocabulario;
 
 -- 11. Testar tabela reporte_falha_traducao
 SELECT * FROM reporte_falha_traducao
-SELECT 
+
     u.nome AS nome_estudante,
     pe.idioma_estudo,
     pe.nivel_fluencia_atual,
@@ -412,3 +412,17 @@ LIMIT 4;
 SELECT table_schema, table_name 
 FROM information_schema.tables 
 WHERE table_schema NOT IN ('information_schema', 'pg_catalog');
+
+SELECT 
+    u.nome AS nome_usuario,
+    av.tipo_plano,
+    av.cota_semanal_traducoes
+FROM 
+    assinatura_vip av
+INNER JOIN 
+    usuario u ON av.fk_usuario = u.id_usuario
+WHERE 
+    av.status = 'ATIVA' 
+    AND av.tipo_plano = 'ESCOLAR'
+ORDER BY 
+    u.nome DESC;
