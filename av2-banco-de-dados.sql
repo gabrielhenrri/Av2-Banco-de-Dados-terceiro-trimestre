@@ -1,3 +1,4 @@
+
 -- ==========================================
 -- 0. REMOÇÃO DE TABELAS EXISTENTES (CASO NECESSÁRIO)
 -- ==========================================
@@ -377,4 +378,37 @@ SELECT * FROM progresso_aprendizado;
 SELECT * FROM recomendacao_vocabulario;
 
 -- 11. Testar tabela reporte_falha_traducao
-SELECT * FROM reporte_falha_traducao;
+SELECT * FROM reporte_falha_traducao
+SELECT 
+    u.nome AS nome_estudante,
+    pe.idioma_estudo,
+    pe.nivel_fluencia_atual,
+    pe.modulos_concluidos_acumulados
+FROM 
+    usuario u
+INNER JOIN 
+    perfil_estudante pe ON u.id_usuario = pe.fk_usuario
+WHERE 
+    pe.idioma_estudo ILIKE 'en%' OR pe.idioma_estudo ILIKE 'ingl%'
+ORDER BY 
+    pe.modulos_concluidos_acumulados DESC;
+SELECT 
+    u.nome AS nome_usuario,
+    t.nome_turma,
+    r.texto_original,
+    r.correcao_sugerida
+FROM 
+    reporte_falha_traducao r
+INNER JOIN 
+    usuario u ON r.fk_usuario = u.id_usuario
+INNER JOIN 
+    turma t ON u.fk_turma = t.id_turma
+ORDER BY 
+    u.nome ASC, 
+    r.texto_original ASC
+LIMIT 4;
+
+
+SELECT table_schema, table_name 
+FROM information_schema.tables 
+WHERE table_schema NOT IN ('information_schema', 'pg_catalog');
